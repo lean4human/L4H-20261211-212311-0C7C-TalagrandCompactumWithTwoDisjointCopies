@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-212311-0C7C-TalagrandCompactumWithTwoDisjointCopies",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a realisation of Talagrand’s construction scheme, as specified below, whose final compact space $T$ has the two-disjoint-copies property? This means that there is a sequence $(C_n)_{n\\in\\mathbb N}$ of nonempty compact subsets of $T$ such that for every $n\\in\\mathbb N$ there are disjoint subsets $A_n,B_n\\subseteq C_n$ and homeomorphisms from $C_{n+1}$ onto $A_n$ and onto $B_n$. All subsets have their inherited topologies.",
+          "title": "Can a Talagrand compactum have the two-disjoint-copies property?",
+          "value": "A positive answer would show that the original signed-measure construction permits a final compactum with the two-disjoint-copies property. That property gives an infinite-dimensional metrizable quotient of the space of continuous real functions with the pointwise topology."
+        },
+        "zh": {
+          "statement": "是否存在一个符合下述条件的 Talagrand 构造实现，使其最终紧空间 $T$ 具有双不交副本性质？具体而言，是否存在由 $T$ 的非空紧子集组成的序列 $(C_n)_{n\\in\\mathbb N}$，使得对每个 $n\\in\\mathbb N$，都有互不相交的子集 $A_n,B_n\\subseteq C_n$，且 $C_{n+1}$ 分别与 $A_n$、$B_n$ 同胚？所有子集均取诱导拓扑。",
+          "title": "Talagrand 紧空间能否具有双不交副本性质？",
+          "value": "肯定答案将表明，原有的有符号测度构造允许最终紧空间具有双不交副本性质。由此可得到该空间上赋予逐点收敛拓扑的实连续函数空间的无穷维可度量商。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Tomasz Kania",
+          "Jerzy Kąkol"
+        ],
+        "locator": "Section Eight, Problem Eight dot One, PDF page nineteen. The property is defined in Section One. The construction is specified in Sections Two and Four.",
+        "path": "README.md",
+        "prior_credit": "Michel Talagrand introduced the inverse-limit construction in his 1980 paper. Tomasz Kania and Jerzy Kąkol posed this question and proved in Theorem A that a particular realisation lacks the two-disjoint-copies property. The introduction credits Jerzy Kąkol, O. Kurka, and W. Śliwa for an earlier question about the two-disjoint-copies property of Talagrand’s compactum.",
+        "revision": "0b8ecb867fa1f9bca085d9d3769fdd5fa9688f10",
+        "sha256": "92b767e2721d25b5caffa274b92206f0a5c77f40667615ff531774e88c42eca9"
+      },
+      "state": "preparing",
+      "target_digest": "3cde580f452e679b62e2edd6cef59a0f0f3f685e5b901845af3bbaeff7069d25"
+    }
+  }
 }
