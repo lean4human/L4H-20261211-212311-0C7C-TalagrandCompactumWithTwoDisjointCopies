@@ -19,22 +19,22 @@ def wishpool_target_prop : Prop :=
   ∃ (carrier : (a : Label) → Set (Cube a.1))
     (compatible : ∀ (a b : Label) (h : a ≤ b) (x : carrier b),
       restrict h x.1 ∈ carrier a),
-    let K (a : Label) : Type := carrier a
+    let K (a : Label) : Type 1 := carrier a
     let project (a b : Label) (h : a ≤ b) (x : K b) : K a :=
       ⟨restrict h x.1, compatible a b h x⟩
     let threads (l : Ordinal.{0}) (hl : l ≤ ω₁) : Set (Cube l) :=
       {x | ∀ a : Coord l, restrict (le_of_lt a.2) x ∈ carrier ⟨a.1, a.2.trans_le hl⟩}
     let finalCarrier := threads ω₁ le_rfl
-    let T : Type := finalCarrier
+    let T : Type 1 := finalCarrier
     letI stageMeasurable : (a : Label) → MeasurableSpace (K a) :=
       fun a => borel (K a)
-    let Support (a : Label) : Type :=
+    let Support (a : Label) : Type 1 :=
       {u : ℕ → Clopens (K a) // (∀ n, (u n : Set (K a)).Nonempty) ∧
         Pairwise (fun m n => Disjoint (u m : Set (K a)) (u n : Set (K a)))}
-    let RegularSigned (a : Label) : Type :=
+    let RegularSigned (a : Label) : Type 1 :=
       {s : SignedMeasure (K a) // Measure.Regular s.toJordanDecomposition.posPart ∧
         Measure.Regular s.toJordanDecomposition.negPart}
-    let Admissible (a : Label) (v : Support a) : Type :=
+    let Admissible (a : Label) (v : Support a) : Type 1 :=
       {s : ℕ → RegularSigned a // ∀ n,
         (s n).1.totalVariation univ = 1 ∧
         (s n).1.totalVariation (v.1 n : Set (K a))ᶜ = 0 ∧
