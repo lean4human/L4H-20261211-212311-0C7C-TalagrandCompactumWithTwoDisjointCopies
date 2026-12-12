@@ -87,7 +87,8 @@ def wishpool_target_prop : Prop :=
             Tendsto (fun n => ∫ᵛ x, f x ∂•((s n).1)) (along (J r d a))
               (𝓝 (∫ᵛ x, f x ∂•(m.1)))) ∧
       (∀ a : Stage, ∀ (hr : row a ≤ a) (s : ℕ → RegularSigned (next a)),
-        (∀ n, lift (row a) (label a) (next a) (hr.trans (stepLe a)) n (s n)) →
+        (∀ n, lift (row a) (label a) (next a)
+          (le_trans (show (row a).1 ≤ a.1 from hr) (stepLe a)) n (s n)) →
           let cylinder : Set (K (next a)) := {x | x.1 (last a) = true}
           {n | (1 / 6 : ℝ) ≤ (s n).1 cylinder}.Infinite ∧
             {n | (s n).1 cylinder = 0}.Infinite) ∧

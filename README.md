@@ -26,7 +26,7 @@ Location: Section Eight, Problem Eight dot One, PDF page nineteen. The property 
 
 Michel Talagrand introduced the inverse-limit construction in his 1980 paper. Tomasz Kania and Jerzy Kąkol posed this question and proved in Theorem A that a particular realisation lacks the two-disjoint-copies property. The introduction credits Jerzy Kąkol, O. Kurka, and W. Śliwa for an earlier question about the two-disjoint-copies property of Talagrand’s compactum.
 
-Previous manuscript commit: `0b8ecb867fa1f9bca085d9d3769fdd5fa9688f10`
+Previous manuscript commit: `5b1f39d9c6ec2ae84cc98f99631132ab3da631d8`
 
 ## 中文题面
 
