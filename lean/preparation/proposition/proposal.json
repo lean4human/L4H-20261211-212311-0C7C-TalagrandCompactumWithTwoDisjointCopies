@@ -1,0 +1,148 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a realisation of Talagrand’s construction scheme, as specified below, whose final compact space $T$ has the two-disjoint-copies property?",
+      "id": "realization-exists",
+      "lean_fragment": "∃ (carrier : (a : Label) → Set (Cube a.1))\n    (compatible : ∀ (a b : Label) (h : a ≤ b) (x : carrier b),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "This means that there is a sequence $(C_n)_{n\\in\\mathbb N}$ of nonempty compact subsets of $T$ such that for every $n\\in\\mathbb N$ there are disjoint subsets $A_n,B_n\\subseteq C_n$ and homeomorphisms from $C_{n+1}$ onto $A_n$ and onto $B_n$. All subsets have their inherited topologies.",
+      "id": "two-disjoint-copies",
+      "lean_fragment": "∃ C : ℕ → Set T,\n        (∀ n, IsCompact (C n) ∧ (C n).Nonempty) ∧\n        ∀ n, ∃ A B : Set T, A ⊆ C n ∧ B ⊆ C n ∧ Disjoint A B ∧\n          Nonempty (C (n + 1) ≃ₜ A) ∧ Nonempty (C (n + 1) ≃ₜ B)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $\\Omega=\\omega_1$ and give $2=\\{0,1\\}$ the discrete topology. A realisation uses nonempty closed subspaces $K_\\alpha\\subseteq 2^\\alpha$ for $\\omega\\le\\alpha\\le\\Omega$, with the product topology on each cube and with surjective coordinate restrictions $\\pi_{\\beta,\\alpha}\\colon K_\\alpha\\to K_\\beta$ for $\\omega\\le\\beta\\le\\alpha\\le\\Omega$. Start with $K_\\omega=2^\\omega$.",
+      "id": "coordinate-system",
+      "lean_fragment": "(∀ a, IsClosed (carrier a) ∧ (carrier a).Nonempty) ∧\n    (∀ (a b : Label) (h : a ≤ b), Surjective (project a b h)) ∧\n    (∀ a : Label, a.1 ≤ ω → carrier a = univ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At every successor let $K_{\\alpha+1}=(Y_\\alpha\\times\\{0\\})\\cup(Z_\\alpha\\times\\{1\\})$, where $Y_\\alpha,Z_\\alpha$ are closed in $K_\\alpha$ and cover $K_\\alpha$.",
+      "id": "successor-closed-cover",
+      "lean_fragment": "(∀ a : Stage, ∃ Y Z : Set (K a.1),\n      IsClosed Y ∧ IsClosed Z ∧ Y ∪ Z = univ ∧\n      carrier (next a) = {x | ∃ y : K a.1,\n        restrict (stepLe a) x = y.1 ∧\n        ((y ∈ Y ∧ x (last a) = false) ∨ (y ∈ Z ∧ x (last a) = true))}) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each limit $\\rho>\\omega$, require $K_\\rho$ to consist of exactly the threads whose earlier coordinate restrictions lie in the corresponding $K_\\alpha$. The final space is $T=K_\\Omega$.",
+      "id": "limits-and-final-carrier",
+      "lean_fragment": "(∀ l : Label, ω < l.1 → Order.IsSuccLimit l.1 →\n      carrier l = threads l.1 l.2.le) ∧\n    IsClosed finalCarrier ∧ finalCarrier.Nonempty ∧\n    (∀ (a : Label) (y : K a), ∃ x : T, restrict a.2.le x.1 = y.1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each proper stage $\\beta$, enumerate all sequences of pairwise disjoint nonempty clopen subsets of $K_\\beta$ as $(U_n(\\beta,\\gamma))_{n\\in\\mathbb N}$ for $\\gamma<\\Omega$.",
+      "id": "support-enumeration",
+      "lean_fragment": "let Support (a : Label) : Type 1 :=\n      {u : ℕ → Clopens (K a) // (∀ n, (u n : Set (K a)).Nonempty) ∧\n        Pairwise (fun m n => Disjoint (u m : Set (K a)) (u n : Set (K a)))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use one scheduling map $\\eta$ on the proper stages, with values in $[\\omega,\\Omega)\\times\\Omega$. If $\\eta(\\theta)=(\\beta,\\gamma)$, then $\\beta,\\gamma\\le\\theta$, and $V_n(\\theta,\\alpha)=\\pi_{\\beta,\\alpha}^{-1}(U_n(\\beta,\\gamma))$ at each stage where these supports are used. Use the original bijective schedule or the paper’s cofinal schedule, in which each pair is scheduled above every bound in $\\Omega$.",
+      "id": "schedule-and-pullbacks",
+      "lean_fragment": "(Bijective (fun a : Stage => (row a, label a)) ∨\n        ∀ (r : Stage) (d base : Label),\n          ∃ a : Stage, base < a.1 ∧ row a = r ∧ label a = d) ∧\n      (∀ a : Stage, ∃ hr : row a ≤ a, label a ≤ a.1 ∧\n        ∀ n, ((V a).1 n : Set (K a.1)) =\n          project (row a).1 a.1 hr ⁻¹' ((U (row a) (label a)).1 n : Set (K (row a).1))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each proper stage $\\theta$, enumerate all regular real signed measure sequences $(\\nu_n(\\theta,\\delta))_{n\\in\\mathbb N}$ with $\\delta<\\Omega$, supported on their corresponding $V_n(\\theta,\\theta)$, of total variation norm one and with positive Jordan mass at least $1/2$ at every index.",
+      "id": "signed-enumeration",
+      "lean_fragment": "letI stageMeasurable : (a : Label) → MeasurableSpace (K a) :=\n      fun a => borel (K a)\n    let Support (a : Label) : Type 1 :=\n      {u : ℕ → Clopens (K a) // (∀ n, (u n : Set (K a)).Nonempty) ∧\n        Pairwise (fun m n => Disjoint (u m : Set (K a)) (u n : Set (K a)))}\n    let RegularSigned (a : Label) : Type 1 :=\n      {s : SignedMeasure (K a) // Measure.Regular s.toJordanDecomposition.posPart ∧\n        Measure.Regular s.toJordanDecomposition.negPart}\n    let Admissible (a : Label) (v : Support a) : Type 1 :=\n      {s : ℕ → RegularSigned a // ∀ n,\n        (s n).1.totalVariation univ = 1 ∧\n        (s n).1.totalVariation (v.1 n : Set (K a))ᶜ = 0 ∧\n        (1 / 2 : ℝ≥0∞) ≤ (s n).1.toJordanDecomposition.posPart univ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A lift in $B_n(\\theta,\\delta,\\alpha)$ is a regular real signed measure on $K_\\alpha$ of total variation norm one whose pushforward under $\\pi_{\\theta,\\alpha}$ is $\\nu_n(\\theta,\\delta)$.",
+      "id": "norm-preserving-lifts",
+      "lean_fragment": "let lift (r : Stage) (d a : Label) (h : r.1 ≤ a) (n : ℕ)\n          (s : RegularSigned a) : Prop :=\n        s.1.totalVariation univ = 1 ∧ s.1.map (project r.1 a h) = ((nu r d).1 n).1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The bookkeeping must satisfy Talagrand’s conditions A through G. The bookkeeping sets are subsets of the natural numbers. For proper stages with $\\omega\\le\\theta<\\alpha<\\Omega$ and $\\delta<\\alpha$, require $J(\\theta,\\delta,\\alpha)\\subseteq I(\\theta,\\alpha)$. The sets $N_0(\\theta,\\delta)$ and $N_1(\\theta,\\delta)$ are disjoint, and each meets $J(\\theta,\\delta,\\alpha)$ infinitely. For $\\alpha'\\le\\alpha$, both $I(\\theta,\\alpha)\\setminus I(\\theta,\\alpha')$ and $J(\\theta,\\delta,\\alpha)\\setminus J(\\theta,\\delta,\\alpha')$ are finite whenever the corresponding sets are defined.",
+      "id": "bookkeeping-A-to-D",
+      "lean_fragment": "(∀ (r : Stage) (d a : Label), r.1 < a → d < a → J r d a ⊆ I r a) ∧\n      (∀ (r : Stage) (d : Label), Disjoint (N r d false) (N r d true)) ∧\n      (∀ (r : Stage) (d a : Label) (e : Bool),\n        r.1 < a → d < a → (J r d a ∩ N r d e).Infinite) ∧\n      (∀ (r : Stage) (a b : Label), r.1 < a → a ≤ b → (I r b \\ I r a).Finite) ∧\n      (∀ (r : Stage) (d a b : Label),\n        r.1 < a → d < a → a ≤ b → (J r d b \\ J r d a).Finite) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $\\theta\\le\\xi<\\alpha$, all sufficiently large $n\\in I(\\theta,\\alpha)$ have the following property. Any two points of $V_n(\\theta,\\alpha)$ with the same projection to $K_\\theta$ agree at coordinate $\\xi$.",
+      "id": "coordinate-stabilization-E",
+      "lean_fragment": "(∀ (r : Stage) (a : Label) (hr : r.1 < a) (i : Coord a.1), r.1.1 ≤ i.1 →\n        ∀ᶠ n in along (I r a), ∀ x y : K a,\n          project r.1 a hr.le x ∈ ((V r).1 n : Set (K r.1)) →\n          project r.1 a hr.le y ∈ ((V r).1 n : Set (K r.1)) →\n          project r.1 a hr.le x = project r.1 a hr.le y → x.1 i = y.1 i) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every choice of $\\lambda_n\\in B_n(\\theta,\\delta,\\alpha)$ at all indices, the weak-star limit along $J(\\theta,\\delta,\\alpha)$ exists.",
+      "id": "weak-star-F",
+      "lean_fragment": "(∀ (r : Stage) (d a : Label) (hr : r.1 < a), d < a →\n        ∀ s : ℕ → RegularSigned a, (∀ n, lift r d a hr.le n (s n)) →\n          ∃ m : RegularSigned a, ∀ f : C(K a, ℝ),\n            Tendsto (fun n => ∫ᵛ x, f x ∂•((s n).1)) (along (J r d a))\n              (𝓝 (∫ᵛ x, f x ∂•(m.1)))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At every successor stage $\\alpha=\\alpha'+1$ scheduled by $\\eta(\\alpha')=(\\theta,\\delta)$, every choice of $\\lambda_n\\in B_n(\\theta,\\delta,\\alpha)$ at all indices gives both infinitely many $n$ with $\\lambda_n(Z_{\\alpha'}\\times\\{1\\})\\ge 1/6$ and infinitely many $n$ with $\\lambda_n(Z_{\\alpha'}\\times\\{1\\})=0$.",
+      "id": "scheduled-oscillation-G",
+      "lean_fragment": "(∀ a : Stage, ∀ (hr : row a ≤ a) (s : ℕ → RegularSigned (next a)),\n        (∀ n, lift (row a) (label a) (next a) (hr.trans (stepLe a)) n (s n)) →\n          let cylinder : Set (K (next a)) := {x | x.1 (last a) = true}\n          {n | (1 / 6 : ℝ) ≤ (s n).1 cylinder}.Infinite ∧\n            {n | (s n).1 cylinder = 0}.Infinite) ∧",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5b1f39d9c6ec2ae84cc98f99631132ab3da631d8",
+  "reading": {
+    "en": {
+      "contribution": "The question asks for a realization of the signed-measure inverse-limit construction with a final compactum containing a sequence of nonempty compact sets. Each term must contain two disjoint homeomorphic copies of the following term.",
+      "credit": "Tomasz Kania and Jerzy Kąkol posed the realization question. Michel Talagrand introduced the inverse-limit scheme. T. Banakh, J. Kąkol and W. Śliwa proved the sufficient criterion for a metrizable quotient. Kania and Kąkol cite an earlier question by J. Kąkol, O. Kurka and W. Śliwa.",
+      "motivation": "If the final compactum has the two-disjoint-copies property, its space of continuous real functions with the topology of pointwise convergence has an infinite-dimensional metrizable quotient.",
+      "statement": "Does there exist a realisation of Talagrand’s construction scheme, as specified below, whose final compact space $T$ has the two-disjoint-copies property? This means that there is a sequence $(C_n)_{n\\in\\mathbb N}$ of nonempty compact subsets of $T$ such that for every $n\\in\\mathbb N$ there are disjoint subsets $A_n,B_n\\subseteq C_n$ and homeomorphisms from $C_{n+1}$ onto $A_n$ and onto $B_n$. All subsets have their inherited topologies.",
+      "title": "Can a Talagrand compactum have the two-disjoint-copies property?"
+    },
+    "zh": {
+      "contribution": "本题寻求满足有符号测度逆极限构造条件的一个实现。其最终紧空间须有一列非空紧子集，每一项都含有下一项的两个互不相交的同胚副本。",
+      "credit": "Tomasz Kania 与 Jerzy Kąkol 提出本实现问题，Michel Talagrand 给出原逆极限构造。Banakh、Kąkol 和 Śliwa 证明了获得可度量商的充分条件。原题论文另外引述了 Kąkol、Kurka 和 Śliwa 较早提出的问题。",
+      "motivation": "若最终紧空间具有双不交副本性质，则其上的实连续函数空间在逐点收敛拓扑下具有无穷维可度量商。",
+      "statement": "是否存在一个符合下述条件的 Talagrand 构造实现，使其最终紧空间 $T$ 具有双不交副本性质？具体而言，是否存在由 $T$ 的非空紧子集组成的序列 $(C_n)_{n\\in\\mathbb N}$，使得对每个 $n\\in\\mathbb N$，都有互不相交的子集 $A_n,B_n\\subseteq C_n$，且 $C_{n+1}$ 分别与 $A_n$、$B_n$ 同胚？所有子集均取诱导拓扑。",
+      "title": "Talagrand 紧空间能否具有双不交副本性质？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-212311-0C7C-TalagrandCompactumWithTwoDisjointCopies",
+  "review_scope": {
+    "boundary_cases": "The first infinite stage is the whole initial cube. Proper limit stages strictly above it and the final stage use exact thread sets. At a successor the scheduled pair may include the preceding stage or its label, and condition G applies to this pair as well.",
+    "correspondence": {
+      "conclusion": "The same final carrier has a sequence of nonempty compact subsets indexed by all natural numbers. Every term contains two mutually disjoint subsets each homeomorphic to the following term.",
+      "correspondence": "The carrier and bookkeeping data are quantified existentially. The universal stage, measure-lift and copy-index conditions hold inside those existential witnesses. The final homeomorphism witnesses have the following compact subset as their common domain.",
+      "definitions": "The final compactum is the space of compatible Boolean threads through the closed coordinate carriers. The enumerations concern disjoint nonempty clopen sequences and regular real signed measures. The copy property uses homeomorphisms for the inherited topologies.",
+      "hypotheses": "A single witness supplies the closed-cover successors, the literal limit carriers and onto restrictions, both exhaustive enumerations, a common allowed schedule, and all seven bookkeeping laws with their proper-stage bounds.",
+      "reviewer": "site-review-Ei78W0TjoBKnNkE2mDsEOUxFSj2TQYxqD2Q_gikCEC4",
+      "scope": "The positive existence formulation is the proposition asked by Kania and Kąkol. Their Theorem A and the fixed proof of Problem Eight dot Two each give a chosen realization failing the property. The earlier Problem Twenty-five is credited as historical context for the property.",
+      "source_statement": "The two authors ask in Problem Eight dot One whether a realization of Talagrand’s construction scheme can have the two-disjoint-copies property. Their own wording and the list of open questions both appear on PDF page nineteen."
+    },
+    "dependencies": "Product and subspace topologies, compactness, Borel regular signed measures, Jordan decomposition, pushforward, and integration against continuous real functions are the standard constructions used by the Lean statement. The source is Sections One, Two, Four, and Eight of the fixed paper.",
+    "domains": "The end stage is the first uncountable ordinal. Ordinary stages start at the first infinite ordinal, ordinal labels may start at zero, and all sequence, cutoff, and parity-set indices are natural numbers. Measures are real and regular.",
+    "nonvacuity": "Pulling back a sequence of pairwise disjoint nonempty clopen cylinders in the initial Cantor cube along any onto projection gives an eligible support sequence. Condition C makes the convergence filter in condition F proper. Regular norm-one signed lifts exist along compact surjections, and the copy witnesses must all be nonempty.",
+    "preparer": "site-publication-5b1f39d9c6ec2ae84cc98f99631132ab3da631d8",
+    "reviewer": "site-review-Ei78W0TjoBKnNkE2mDsEOUxFSj2TQYxqD2Q_gikCEC4",
+    "source_sha256": "df9c364f339c0cb8e814b8c3876174eeba80ac008d208eeb6420add38f42c3bd",
+    "target_digest": "af7b5ac38edb01cf9436738ecc2d0f68a4f27f512da13b1ae0f52f4f607e8b10"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tomasz Kania",
+      "Jerzy Kąkol"
+    ],
+    "locator": "Section Eight, Problem Eight dot One, PDF page nineteen. The property is defined in Section One. The construction is specified in Sections Two and Four.",
+    "path": "README.md",
+    "prior_credit": "Michel Talagrand introduced the inverse-limit construction in his 1980 paper. Tomasz Kania and Jerzy Kąkol posed this question and proved in Theorem A that a particular realisation lacks the two-disjoint-copies property. The introduction credits Jerzy Kąkol, O. Kurka, and W. Śliwa for an earlier question about the two-disjoint-copies property of Talagrand’s compactum.",
+    "revision": "5b1f39d9c6ec2ae84cc98f99631132ab3da631d8",
+    "sha256": "df9c364f339c0cb8e814b8c3876174eeba80ac008d208eeb6420add38f42c3bd"
+  },
+  "source_digest": "df9c364f339c0cb8e814b8c3876174eeba80ac008d208eeb6420add38f42c3bd",
+  "sources": {
+    "README.md": {
+      "sha256": "df9c364f339c0cb8e814b8c3876174eeba80ac008d208eeb6420add38f42c3bd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Set Function Filter MeasureTheory TopologicalSpace\nopen scoped Ordinal Cardinal ENNReal Topology\n\ndef wishpool_target_prop : Prop :=\n  let Coord (a : Ordinal.{0}) := Set.Iio a\n  let Cube (a : Ordinal.{0}) := Coord a → Bool\n  let Label := Coord (ω₁ : Ordinal.{0})\n  let Stage := {a : Label // (ω : Ordinal.{0}) ≤ a.1}\n  let restrict {b a : Ordinal.{0}} (h : b ≤ a) (x : Cube a) : Cube b :=\n    fun i => x ⟨i.1, lt_of_lt_of_le i.2 h⟩\n  let next (a : Stage) : Label :=\n    ⟨Order.succ a.1.1, (Cardinal.isSuccLimit_omega 1).succ_lt a.1.2⟩\n  let stepLe (a : Stage) : a.1 ≤ next a :=\n    show a.1.1 ≤ Order.succ a.1.1 from Order.le_succ _\n  let last (a : Stage) : Coord (next a).1 :=\n    ⟨a.1.1, Order.lt_succ _⟩\n  ∃ (carrier : (a : Label) → Set (Cube a.1))\n    (compatible : ∀ (a b : Label) (h : a ≤ b) (x : carrier b),\n      restrict h x.1 ∈ carrier a),\n    let K (a : Label) : Type 1 := carrier a\n    let project (a b : Label) (h : a ≤ b) (x : K b) : K a :=\n      ⟨restrict h x.1, compatible a b h x⟩\n    let threads (l : Ordinal.{0}) (hl : l ≤ ω₁) : Set (Cube l) :=\n      {x | ∀ a : Coord l, restrict (le_of_lt a.2) x ∈ carrier ⟨a.1, a.2.trans_le hl⟩}\n    let finalCarrier := threads ω₁ le_rfl\n    let T : Type 1 := finalCarrier\n    letI stageMeasurable : (a : Label) → MeasurableSpace (K a) :=\n      fun a => borel (K a)\n    let Support (a : Label) : Type 1 :=\n      {u : ℕ → Clopens (K a) // (∀ n, (u n : Set (K a)).Nonempty) ∧\n        Pairwise (fun m n => Disjoint (u m : Set (K a)) (u n : Set (K a)))}\n    let RegularSigned (a : Label) : Type 1 :=\n      {s : SignedMeasure (K a) // Measure.Regular s.toJordanDecomposition.posPart ∧\n        Measure.Regular s.toJordanDecomposition.negPart}\n    let Admissible (a : Label) (v : Support a) : Type 1 :=\n      {s : ℕ → RegularSigned a // ∀ n,\n        (s n).1.totalVariation univ = 1 ∧\n        (s n).1.totalVariation (v.1 n : Set (K a))ᶜ = 0 ∧\n        (1 / 2 : ℝ≥0∞) ≤ (s n).1.toJordanDecomposition.posPart univ}\n    let along (s : Set ℕ) : Filter ℕ := atTop ⊓ Filter.principal s\n    (∀ a, IsClosed (carrier a) ∧ (carrier a).Nonempty) ∧\n    (∀ (a b : Label) (h : a ≤ b), Surjective (project a b h)) ∧\n    (∀ a : Label, a.1 ≤ ω → carrier a = univ) ∧\n    (∀ a : Stage, ∃ Y Z : Set (K a.1),\n      IsClosed Y ∧ IsClosed Z ∧ Y ∪ Z = univ ∧\n      carrier (next a) = {x | ∃ y : K a.1,\n        restrict (stepLe a) x = y.1 ∧\n        ((y ∈ Y ∧ x (last a) = false) ∨ (y ∈ Z ∧ x (last a) = true))}) ∧\n    (∀ l : Label, ω < l.1 → Order.IsSuccLimit l.1 →\n      carrier l = threads l.1 l.2.le) ∧\n    IsClosed finalCarrier ∧ finalCarrier.Nonempty ∧\n    (∀ (a : Label) (y : K a), ∃ x : T, restrict a.2.le x.1 = y.1) ∧\n    ∃ (U : (a : Stage) → Label → Support a.1)\n      (V : (a : Stage) → Support a.1)\n      (nu : (a : Stage) → Label → Admissible a.1 (V a))\n      (row : Stage → Stage) (label : Stage → Label)\n      (I : Stage → Label → Set ℕ)\n      (J : Stage → Label → Label → Set ℕ)\n      (N : Stage → Label → Bool → Set ℕ),\n      let lift (r : Stage) (d a : Label) (h : r.1 ≤ a) (n : ℕ)\n          (s : RegularSigned a) : Prop :=\n        s.1.totalVariation univ = 1 ∧ s.1.map (project r.1 a h) = ((nu r d).1 n).1\n      (∀ a, Surjective (U a) ∧ Surjective (nu a)) ∧\n      (Bijective (fun a : Stage => (row a, label a)) ∨\n        ∀ (r : Stage) (d base : Label),\n          ∃ a : Stage, base < a.1 ∧ row a = r ∧ label a = d) ∧\n      (∀ a : Stage, ∃ hr : row a ≤ a, label a ≤ a.1 ∧\n        ∀ n, ((V a).1 n : Set (K a.1)) =\n          project (row a).1 a.1 hr ⁻¹' ((U (row a) (label a)).1 n : Set (K (row a).1))) ∧\n      (∀ (r : Stage) (d a : Label), r.1 < a → d < a → J r d a ⊆ I r a) ∧\n      (∀ (r : Stage) (d : Label), Disjoint (N r d false) (N r d true)) ∧\n      (∀ (r : Stage) (d a : Label) (e : Bool),\n        r.1 < a → d < a → (J r d a ∩ N r d e).Infinite) ∧\n      (∀ (r : Stage) (a b : Label), r.1 < a → a ≤ b → (I r b \\ I r a).Finite) ∧\n      (∀ (r : Stage) (d a b : Label),\n        r.1 < a → d < a → a ≤ b → (J r d b \\ J r d a).Finite) ∧\n      (∀ (r : Stage) (a : Label) (hr : r.1 < a) (i : Coord a.1), r.1.1 ≤ i.1 →\n        ∀ᶠ n in along (I r a), ∀ x y : K a,\n          project r.1 a hr.le x ∈ ((V r).1 n : Set (K r.1)) →\n          project r.1 a hr.le y ∈ ((V r).1 n : Set (K r.1)) →\n          project r.1 a hr.le x = project r.1 a hr.le y → x.1 i = y.1 i) ∧\n      (∀ (r : Stage) (d a : Label) (hr : r.1 < a), d < a →\n        ∀ s : ℕ → RegularSigned a, (∀ n, lift r d a hr.le n (s n)) →\n          ∃ m : RegularSigned a, ∀ f : C(K a, ℝ),\n            Tendsto (fun n => ∫ᵛ x, f x ∂•((s n).1)) (along (J r d a))\n              (𝓝 (∫ᵛ x, f x ∂•(m.1)))) ∧\n      (∀ a : Stage, ∀ (hr : row a ≤ a) (s : ℕ → RegularSigned (next a)),\n        (∀ n, lift (row a) (label a) (next a) (hr.trans (stepLe a)) n (s n)) →\n          let cylinder : Set (K (next a)) := {x | x.1 (last a) = true}\n          {n | (1 / 6 : ℝ) ≤ (s n).1 cylinder}.Infinite ∧\n            {n | (s n).1 cylinder = 0}.Infinite) ∧\n      ∃ C : ℕ → Set T,\n        (∀ n, IsCompact (C n) ∧ (C n).Nonempty) ∧\n        ∀ n, ∃ A B : Set T, A ⊆ C n ∧ B ⊆ C n ∧ Disjoint A B ∧\n          Nonempty (C (n + 1) ≃ₜ A) ∧ Nonempty (C (n + 1) ≃ₜ B)\n",
+    "state": "preparing",
+    "target_digest": "af7b5ac38edb01cf9436738ecc2d0f68a4f27f512da13b1ae0f52f4f607e8b10"
+  },
+  "target_id": "proposition"
+}

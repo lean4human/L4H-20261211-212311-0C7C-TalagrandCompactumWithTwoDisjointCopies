@@ -24,6 +24,30 @@
           "value": "肯定答案将表明，原有的有符号测度构造允许最终紧空间具有双不交副本性质。由此可得到该空间上赋予逐点收敛拓扑的实连续函数空间的无穷维可度量商。"
         }
       },
+      "review": {
+        "boundary_cases": "The first infinite stage is the whole initial cube. Proper limit stages strictly above it and the final stage use exact thread sets. At a successor the scheduled pair may include the preceding stage or its label, and condition G applies to this pair as well.",
+        "correspondence": {
+          "conclusion": "The same final carrier has a sequence of nonempty compact subsets indexed by all natural numbers. Every term contains two mutually disjoint subsets each homeomorphic to the following term.",
+          "correspondence": "The carrier and bookkeeping data are quantified existentially. The universal stage, measure-lift and copy-index conditions hold inside those existential witnesses. The final homeomorphism witnesses have the following compact subset as their common domain.",
+          "definitions": "The final compactum is the space of compatible Boolean threads through the closed coordinate carriers. The enumerations concern disjoint nonempty clopen sequences and regular real signed measures. The copy property uses homeomorphisms for the inherited topologies.",
+          "hypotheses": "A single witness supplies the closed-cover successors, the literal limit carriers and onto restrictions, both exhaustive enumerations, a common allowed schedule, and all seven bookkeeping laws with their proper-stage bounds.",
+          "reviewer": "site-review-Ei78W0TjoBKnNkE2mDsEOUxFSj2TQYxqD2Q_gikCEC4",
+          "scope": "The positive existence formulation is the proposition asked by Kania and Kąkol. Their Theorem A and the fixed proof of Problem Eight dot Two each give a chosen realization failing the property. The earlier Problem Twenty-five is credited as historical context for the property.",
+          "source_statement": "The two authors ask in Problem Eight dot One whether a realization of Talagrand’s construction scheme can have the two-disjoint-copies property. Their own wording and the list of open questions both appear on PDF page nineteen."
+        },
+        "dependencies": "Product and subspace topologies, compactness, Borel regular signed measures, Jordan decomposition, pushforward, and integration against continuous real functions are the standard constructions used by the Lean statement. The source is Sections One, Two, Four, and Eight of the fixed paper.",
+        "domains": "The end stage is the first uncountable ordinal. Ordinary stages start at the first infinite ordinal, ordinal labels may start at zero, and all sequence, cutoff, and parity-set indices are natural numbers. Measures are real and regular.",
+        "evidence": {
+          "audit_sha256": "5ecab755ad04ea52defcce64ff69332a267b921ed2d27f7130305a45bd1e5fae",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fd4941b6d86c5b9877d5f102a69294ad00fdaadba3595ae180e6e6756e0281f2"
+        },
+        "nonvacuity": "Pulling back a sequence of pairwise disjoint nonempty clopen cylinders in the initial Cantor cube along any onto projection gives an eligible support sequence. Condition C makes the convergence filter in condition F proper. Regular norm-one signed lifts exist along compact surjections, and the copy witnesses must all be nonempty.",
+        "preparer": "site-publication-5b1f39d9c6ec2ae84cc98f99631132ab3da631d8",
+        "reviewer": "site-review-Ei78W0TjoBKnNkE2mDsEOUxFSj2TQYxqD2Q_gikCEC4",
+        "source_sha256": "df9c364f339c0cb8e814b8c3876174eeba80ac008d208eeb6420add38f42c3bd",
+        "target_digest": "af7b5ac38edb01cf9436738ecc2d0f68a4f27f512da13b1ae0f52f4f607e8b10"
+      },
       "source": {
         "authors": [
           "Tomasz Kania",
@@ -35,7 +59,7 @@
         "revision": "5b1f39d9c6ec2ae84cc98f99631132ab3da631d8",
         "sha256": "df9c364f339c0cb8e814b8c3876174eeba80ac008d208eeb6420add38f42c3bd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "af7b5ac38edb01cf9436738ecc2d0f68a4f27f512da13b1ae0f52f4f607e8b10"
     }
   }
