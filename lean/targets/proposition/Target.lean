@@ -15,7 +15,9 @@ def wishpool_target_prop : Prop :=
   let stepLe (a : Stage) : a.1 ≤ next a :=
     show a.1.1 ≤ Order.succ a.1.1 from Order.le_succ _
   let last (a : Stage) : Coord (next a).1 :=
-    ⟨a.1.1, Order.lt_succ _⟩
+    ⟨a.1.1, by
+      change a.1.1 < Order.succ a.1.1
+      exact Order.lt_succ a.1.1⟩
   ∃ (carrier : (a : Label) → Set (Cube a.1))
     (compatible : ∀ (a b : Label) (h : a ≤ b) (x : carrier b),
       restrict h x.1 ∈ carrier a),
