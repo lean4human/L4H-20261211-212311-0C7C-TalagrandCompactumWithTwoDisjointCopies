@@ -24,6 +24,30 @@
           "value": "肯定答案将表明，原有的有符号测度构造允许最终紧空间具有双不交副本性质。由此可得到该空间上赋予逐点收敛拓扑的实连续函数空间的无穷维可度量商。"
         }
       },
+      "review": {
+        "boundary_cases": "The initial cube is full, auxiliary smaller cubes are full, proper limits and the terminal limit use threads, and each successor adds one Boolean coordinate. The finite differences allow equal cutoffs, and the inclusive signed thresholds retain equality.",
+        "correspondence": {
+          "conclusion": "The final space of that witness contains one sequence of nonempty compact subspaces with two disjoint subspaces homeomorphic to the next term inside each term.",
+          "correspondence": "The subtype restrictions determine the same projections and support preimages as the manuscript. The Boolean true cylinder is the indicated successor branch. Testing against all continuous real functions expresses the weak-star limit.",
+          "definitions": "The paper’s discrete binary coordinate cubes, closed covers, inverse limits, clopen supports, regular signed lifts and two-disjoint-copies property agree with the types and definitions of the target.",
+          "hypotheses": "A witness has all the geometric rules, exhaustive enumerations, one original or cofinal scheduler, and the full signed bookkeeping conditions from A through G.",
+          "reviewer": "site-review-cTbuF5IbJq1SX9jqs43WGfB99NkEKaazHjWVDL-AS7E",
+          "scope": "Problem Eight dot One asks for the existence of a realisation with the two-disjoint-copies property. Theorem A and the result for Problem Eight dot Two exhibit particular realisations where that property fails.",
+          "source_statement": "Kania and Kąkol’s independently numbered Problem Eight dot One asks for another realisation of Talagrand’s construction scheme with the two-disjoint-copies property."
+        },
+        "dependencies": "The Lean target imports Mathlib for ordinal order, product and subtype topology, Borel signed measures, filters and homeomorphisms. The proof obligations come from Sections One, Two, Four and Eight of the fixed paper.",
+        "domains": "The stage coordinates are ordinals below the first uncountable ordinal, and the genuine construction stages begin at the first infinite ordinal. Supports and measures are relative to the stage spaces, and the sequence and bookkeeping indices are natural numbers.",
+        "evidence": {
+          "audit_sha256": "878123a6dc84f5b12d01cc53700f1025254c28b588c5b6a68594a5fa592685f5",
+          "owner_pull_request": 3,
+          "proposal_sha256": "2776950cf43aa5f1d280550a7f3bdfe18167b1567ca66d4133c627e5929c7564"
+        },
+        "nonvacuity": "Closed nonempty carriers with onto coordinate restrictions supply nonempty pullbacks and norm-preserving signed lifts. The two infinite intersections keep the restricted filters proper. Each compact term of the required final sequence has a point.",
+        "preparer": "site-publication-dd2f9ad8e39425590db5af3196accc7f01bc4291",
+        "reviewer": "site-review-cTbuF5IbJq1SX9jqs43WGfB99NkEKaazHjWVDL-AS7E",
+        "source_sha256": "4f299b1301be7e6eb6b25afb713e2947250f6ad9634a6d5e8c5fa66eeb261175",
+        "target_digest": "43f7c1bf3fa6e441ba29ca4586f79a6f6f5df3f026952b5ff94d52fd5f6f312b"
+      },
       "source": {
         "authors": [
           "Tomasz Kania",
@@ -35,7 +59,7 @@
         "revision": "dd2f9ad8e39425590db5af3196accc7f01bc4291",
         "sha256": "4f299b1301be7e6eb6b25afb713e2947250f6ad9634a6d5e8c5fa66eeb261175"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "43f7c1bf3fa6e441ba29ca4586f79a6f6f5df3f026952b5ff94d52fd5f6f312b"
     }
   }
